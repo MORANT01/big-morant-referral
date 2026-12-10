@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIG MORANT End of Year Referral Contest</title>
+<meta name="description" content="Live leaderboard for the BIG MORANT End of Year Referral Contest, 10 to 20 December 2026.">
+<meta property="og:title" content="BIG MORANT End of Year Referral Contest">
+<meta property="og:description" content="See who is winning. Live leaderboard.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0204;--panel:#3a070b;--line:#6b1219;--ink:#fff8f4;--mute:#e3bcb8;--gold:#ffd60a;--silver:#d5dde3;--bronze:#e0955a}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(#a80710,var(--bg) 480px) var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;padding:32px 16px 56px}
+main{max-width:640px;margin:auto;display:grid;gap:28px}
+h1{font:400 clamp(2.6rem,12vw,4.6rem)/1.02 Anton,Impact,sans-serif;text-transform:uppercase}
+h1 span{color:var(--gold);display:block}
+h2{font:400 1.6rem Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin-bottom:10px}
+.mute{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--line)}
+.stats div{padding:12px 4px;text-align:center}
+.stats b{display:block;font:400 1.9rem Anton,Impact,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.stats small{color:var(--mute)}
+ol{list-style:none;padding:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 12px;align-items:center;background:var(--panel);padding:12px 14px;border-radius:10px}
+.rank{font:400 1.5rem Anton,Impact,sans-serif;color:var(--mute);text-align:center}
+.name{font-weight:600;overflow-wrap:anywhere}
+.count{text-align:right;font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.count small{font-weight:400;font-size:.75rem;color:var(--mute);display:block}
+.bar{grid-column:2/4;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mute)}
+.r1{--m:var(--gold)}.r2{--m:var(--silver)}.r3{--m:var(--bronze)}
+.r1 .rank,.r2 .rank,.r3 .rank{color:var(--m)}.r1 .bar i,.r2 .bar i,.r3 .bar i{background:var(--m)}
+.r1{outline:2px solid var(--gold)}
+li.empty{display:block;background:var(--panel);padding:24px;border-radius:10px;text-align:center}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 1rem Outfit,sans-serif;padding:13px 20px;border-radius:8px;border:2px solid var(--gold);background:var(--gold);color:#1a0204;text-decoration:none;cursor:pointer;flex:1 1 200px;text-align:center}
+.btn.alt{background:none;color:var(--gold)}
+ul.prizes{list-style:none;padding:0}
+.prizes li{display:flex;justify-content:space-between;gap:12px;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:9px 0}
+.prizes span{text-align:right}
+.prize{grid-column:2/4;color:var(--gold);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p><b>BIG MORANT GADGET presents</b></p>
+  <h1>End of the Year <span>Referral Contest!</span></h1>
+  <p><b>10 days only: 10 to 20 December 2026</b></p>
+  <p class="mute">Refer people to BIG MORANT GADGET. The more you refer, the higher you climb.</p>
+</header>
+<section class="stats" aria-label="Contest totals">
+  <div><b id="people">0</b><small>contestants</small></div>
+  <div><b id="total">0</b><small>referrals</small></div>
+  <div><b id="days">–</b><small>days left</small></div>
+</section>
+<section>
+  <h2>Leaderboard</h2>
+  <ol id="board"></ol>
+  <p class="mute" id="status" role="status"></p>
+</section>
+<section>
+  <h2>Prizes to be won</h2>
+  <ul class="prizes">
+    <li><b>1st winner</b><span>iPhone 11</span></li>
+    <li><b>2nd winner</b><span>iPhone XR</span></li>
+    <li><b>3rd winner</b><span>Powerbank 40,000 mAh</span></li>
+    <li><b>4th winner</b><span>Powerbank 30,000 mAh</span></li>
+    <li><b>5th winner</b><span>Powerbank 20,000 mAh</span></li>
+    <li><b>6th winner</b><span>Powerbank 20,000 mAh</span></li>
+    <li><b>7th winner</b><span>Powerbank 20,000 mAh</span></li>
+    <li><b>8th winner</b><span>Powerbank 20,000 mAh</span></li>
+    <li><b>9th winner</b><span>Powerbank 20,000 mAh</span></li>
+    <li><b>10th winner</b><span>Headset</span></li>
+  </ul>
+</section>
+<section>
+  <h2>Qualification</h2>
+  <p>You must have up to 100 contacts on your WhatsApp contact list.</p>
+</section>
+<section>
+  <h2>How it works</h2>
+  <p>Message us on WhatsApp to register. Tell the people you invite to mention your name. We confirm each referral and add it to your score, and this page updates by itself.</p>
+</section>
+<div class="actions">
+  <a class="btn" href="https://wa.me/2348160811208?text=I%20want%20to%20join%20the%20BIG%20MORANT%20Referral%20Contest">Join on WhatsApp</a>
+  <button class="btn alt" id="share">Share leaderboard</button>
+</div>
+<p class="mute">Contest closes 20 December 2026 at 11:59 pm. Kaduna State, Nigeria. Call or WhatsApp: +234 816 081 1208</p>
+</main>
+<script>
+// Paste your Google Sheet link between the quotes. Sheet columns: A = Name, B = Referrals.
+const SHEET_LINK = "https://docs.google.com/spreadsheets/d/17HADad1HEbvGWRftWSkcioZfCmjTWYMTRk8q-vHFXrY/edit";
+const END = new Date("2026-12-20T23:59:59+01:00");
+const $ = id => document.getElementById(id);
+
+function parseCSV(t){
+  const rows=[];let row=[],cell="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){cell+='"';i++}else q=false}else cell+=c}
+    else if(c=='"')q=true;
+    else if(c==','){row.push(cell);cell=""}
+    else if(c=='\n'){row.push(cell);rows.push(row);row=[];cell=""}
+    else if(c!='\r')cell+=c}
+  if(cell||row.length){row.push(cell);rows.push(row)}
+  return rows;
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+const PRIZES=['iPhone 11', 'iPhone XR', 'Powerbank 40,000 mAh', 'Powerbank 30,000 mAh', 'Powerbank 20,000 mAh', 'Powerbank 20,000 mAh', 'Powerbank 20,000 mAh', 'Powerbank 20,000 mAh', 'Powerbank 20,000 mAh', 'Headset'];
+function render(list){
+  list.sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name));
+  const board=$("board");board.replaceChildren();
+  $("people").textContent=list.length;
+  $("total").textContent=list.reduce((s,p)=>s+p.n,0);
+  if(!list.length){board.append(el("li","empty","No referrals counted yet. Join and take first place."));return}
+  const top=Math.max(list[0].n,1);let rank=0,prev;
+  list.forEach((p,i)=>{
+    if(p.n!==prev){rank=i+1;prev=p.n}
+    const li=el("li",p.n>0&&rank<=3?"r"+rank:"");
+    const count=el("span","count",p.n);count.append(el("small","",p.n===1?"referral":"referrals"));
+    const bar=el("span","bar"),fill=el("i");fill.style.width=(p.n/top*100)+"%";bar.append(fill);
+    li.append(el("span","rank",rank),el("span","name",p.name),count,bar);
+    if(p.n>0&&rank<=PRIZES.length){
+      const tied=list.filter(o=>o.n===p.n).length>1;
+      li.append(el("span","prize",tied?"Tied for this position":"Currently winning: "+PRIZES[rank-1]));
+    }
+    board.append(li);
+  });
+}
+async function load(){
+  if(new URLSearchParams(location.search).has("demo")){
+    render([["Example Ada",14],["Example Musa",11],["Example Grace",7],["Example John",3]].map(([name,n])=>({name,n})));
+    $("status").textContent="Preview with made-up names. These are not real results.";return;
+  }
+  const id=(SHEET_LINK.match(/\/d\/([\w-]+)/)||[])[1];
+  if(!id){render([]);return}
+  try{
+    const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&t=${Date.now()}`,{cache:"no-store"});
+    const text=await r.text();
+    if(!r.ok||text.trimStart().startsWith("<"))throw 0;
+    const totals=new Map();
+    parseCSV(text).slice(1).forEach(([name="",n=""])=>{
+      name=name.trim();if(!name)return;
+      const k=name.toLowerCase(),p=totals.get(k)||{name,n:0};
+      p.n+=Math.max(0,parseInt(n.replace(/,/g,""),10)||0);totals.set(k,p);
+    });
+    render([...totals.values()]);
+    $("status").textContent="Updated "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  }catch(e){$("status").textContent="The scores could not load. Please refresh in a moment."}
+}
+const left=END-Date.now();
+$("days").textContent=left<0?"Over":Math.floor(left/864e5);
+$("share").onclick=async e=>{
+  const data={title:document.title,url:location.href.split("?")[0]};
+  try{ if(navigator.share) await navigator.share(data); else{await navigator.clipboard.writeText(data.url);e.target.textContent="Link copied"} }catch(_){}
+};
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
