@@ -41,6 +41,11 @@ ul.prizes{list-style:none;padding:0}
 .prizes li{display:flex;justify-content:space-between;gap:12px;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:9px 0}
 .prizes span{text-align:right}
 .prize{grid-column:2/4;color:var(--gold);font-size:.85rem}
+#wa-pop{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
+#wa-pop[hidden]{display:none}
+.pop-card{background:var(--panel);border:2px solid var(--gold);border-radius:14px;padding:24px;max-width:420px;width:100%;display:grid;gap:14px;text-align:center}
+.pop-card h2{margin:0}
+.btn.wa{background:#25d366;border-color:#25d366;color:#04230f}
 </style>
 </head>
 <body>
@@ -97,6 +102,15 @@ ul.prizes{list-style:none;padding:0}
 </div>
 <p class="mute">Contest closes 20 December 2026 at 11:59 pm. Kaduna State, Nigeria. Call or WhatsApp: +234 816 081 1208</p>
 </main>
+<div id="wa-pop" role="dialog" aria-modal="true" aria-labelledby="wa-title" hidden>
+  <div class="pop-card">
+    <h2 id="wa-title">Registration received</h2>
+    <p>One last step. Message BIG MORANT on WhatsApp now so we can save your contact and add you to the contest.</p>
+    <a class="btn wa" id="wa-go" href="https://wa.me/2348160811208?text=Hello%20BIG%20MORANT%2C%20I%20just%20registered%20for%20the%20Referral%20Contest.%20My%20name%20is%20" target="_blank" rel="noopener">Chat with BIG MORANT on WhatsApp</a>
+    <p class="mute">+234 816 081 1208</p>
+    <button class="btn alt" id="wa-close" type="button">Close</button>
+  </div>
+</div>
 <script>
 // Paste your Google Sheet link between the quotes. Sheet columns: A = Name, B = Referrals.
 const SHEET_LINK = "https://docs.google.com/spreadsheets/d/17HADad1HEbvGWRftWSkcioZfCmjTWYMTRk8q-vHFXrY/edit";
@@ -164,6 +178,12 @@ $("share").onclick=async e=>{
   try{ if(navigator.share) await navigator.share(data); else{await navigator.clipboard.writeText(data.url);e.target.textContent="Link copied"} }catch(_){}
 };
 load();setInterval(load,60000);
+(function(){
+  const f=document.querySelector("#register iframe");if(!f)return;
+  let loads=0;
+  f.addEventListener("load",()=>{loads++;if(loads%2===0){$("wa-pop").hidden=false;$("wa-go").focus()}});
+  $("wa-close").onclick=()=>{$("wa-pop").hidden=true};
+})();
 </script>
 </body>
 </html>
